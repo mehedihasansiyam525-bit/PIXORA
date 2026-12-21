@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIXORA — AI Image Studio</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2c;--line:#252d40;--text:#f4f6ff;--muted:#9aa4ba;--accent:#9b8cff;--accent2:#65d9d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#29204d 0,transparent 34%),radial-gradient(ellipse at 90% 12%,#103a43 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{height:72px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;backdrop-filter:blur(14px);position:sticky;top:0;background:#090b12c9;z-index:5}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}.brand span{color:var(--accent2)}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:30px}
+main{max-width:1180px;margin:44px auto;padding:0 22px}.hero{text-align:center;margin-bottom:34px}.eyebrow{color:var(--accent2);font-size:12px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:12px 0;background:linear-gradient(90deg,#fff,#b8adff 55%,#7be9df);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns: minmax(280px,390px) 1fr;gap:20px;align-items:start}.panel{background:linear-gradient(160deg,#151b2a,#101522);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 70px #0004}.panel h2{font-size:16px;margin:0 0 18px}.field{margin:17px 0}.field label{display:block;font-size:12px;color:#c4cbe0;margin-bottom:8px;font-weight:700;letter-spacing:.4px}textarea,select,input{width:100%;background:#0b101b;color:var(--text);border:1px solid #2a344a;border-radius:12px;padding:12px 13px;font:inherit;outline:none}textarea{height:125px;resize:vertical}textarea:focus,select:focus{border-color:var(--accent)}.hint{font-size:11px;color:var(--muted);margin-top:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #303a51;background:#101725;color:#cbd2e5;padding:7px 11px;border-radius:20px;font-size:12px;cursor:pointer}.chip:hover,.chip.active{border-color:var(--accent);background:#292344;color:white}.primary{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(100deg,#8e7bff,#53cfc8);color:#090b12;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 8px 25px #7463ed35}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.secondary{border:1px solid var(--line);background:#171e2d;color:#dce2f4;border-radius:10px;padding:9px 13px;cursor:pointer}
+.preview{min-height:590px;display:flex;flex-direction:column}.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.preview-top h2{margin:0}.canvas{flex:1;min-height:480px;border:1px dashed #35405a;border-radius:17px;background:radial-gradient(ellipse at 50% 45%,#22233d,#0c111d 70%);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;overflow:hidden;position:relative}.empty-icon{font-size:52px;filter:drop-shadow(0 8px 20px #9b8cff55)}.empty h3{margin:12px 0 5px}.empty p{color:var(--muted);font-size:13px;max-width:300px;margin:auto}.result{display:none;max-width:100%;max-height:520px;border-radius:12px;object-fit:contain;box-shadow:0 15px 45px #0008}.demo-note{margin-top:14px;color:#e6d7a4;background:#2c2618;border:1px solid #59492b;padding:11px 13px;border-radius:12px;font-size:12px}.footer{text-align:center;color:#69748b;font-size:11px;padding:28px 10px 40px}.footer b{color:#aeb7ca}
+@media(max-width:800px){main{margin:28px auto}.layout{grid-template-columns:1fr}.preview{min-height:430px}.canvas{min-height:330px}.preview-top{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">PIX<span>O</span>RA</div><div class="tag">✦ YOUR CREATIVE SPACE</div></header>
+<main>
+<section class="hero"><div class="eyebrow">IMAGINATION → CREATION</div><h1>Make something amazing.</h1><p>Describe your idea, choose a style, and shape your next masterpiece.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>✦ Create your image</h2>
+<div class="field"><label for="prompt">YOUR PROMPT</label><textarea id="prompt" placeholder="A tiny cabin in a magical forest, glowing fireflies, dreamy moonlight..."></textarea><div class="hint">Tip: mention the subject, setting, lighting and mood.</div></div>
+<div class="field"><label>QUICK IDEAS</label><div class="chips">
+<button class="chip" data-p="A cinematic futuristic city at night, glowing neon signs, rain reflections">Cyberpunk</button>
+<button class="chip" data-p="A peaceful mountain lake at sunrise, mist, dreamy atmosphere">Dreamy</button>
+<button class="chip" data-p="A cute tiny astronaut exploring a colorful alien garden">Cute</button>
+<button class="chip" data-p="An elegant fantasy castle above the clouds, golden sunlight">Fantasy</button>
+</div></div>
+<div class="two">
+<div class="field"><label for="style">ART STYLE</label><select id="style"><option>Realistic</option><option>Anime</option><option>3D Render</option><option>Watercolor</option><option>Digital Art</option><option>Pixel Art</option><option>Oil Painting</option></select></div>
+<div class="field"><label for="ratio">ASPECT RATIO</label><select id="ratio"><option value="1:1">Square · 1:1</option><option value="16:9">Landscape · 16:9</option><option value="9:16">Portrait · 9:16</option><option value="4:3">Classic · 4:3</option><option value="3:2">Photo · 3:2</option></select></div>
+</div>
+<div class="field"><label for="quality">DETAIL</label><select id="quality"><option>Standard</option><option>High detail</option><option>Ultra detail</option></select></div>
+<button class="primary" id="generate">✧ Generate image</button>
+<div class="demo-note">Demo mode: this design is ready for an AI image API, but real image generation needs a secure backend connection.</div>
+</section>
+<section class="panel preview">
+<div class="preview-top"><h2>Preview</h2><button class="secondary" id="reset">Reset</button></div>
+<div class="canvas" id="canvas"><div class="empty" id="empty"><div class="empty-icon">✧</div><h3>Your canvas is waiting</h3><p>Your creation will appear here once an image-generation service is connected.</p></div><img class="result" id="result" alt="Generated image preview"></div>
+<div class="hint" id="status">PIXORA STUDIO · READY</div>
+</section>
+</div>
+</main>
+<div class="footer">Made for curious minds · <b>PIXORA</b></div>
+<script>
+const promptBox=document.getElementById('prompt'), statusLine=document.getElementById('status');
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{promptBox.value=b.dataset.p;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active')}));
+document.getElementById('generate').addEventListener('click',()=>{
+ const p=promptBox.value.trim();
+ if(!p){promptBox.focus();statusLine.textContent='Add a prompt first ✦';return;}
+ statusLine.textContent='Prompt prepared · '+document.getElementById('style').value+' · '+document.getElementById('ratio').value;
+ document.getElementById('empty').innerHTML='<div class="empty-icon">🚀</div><h3>Your prompt is ready!</h3><p>“'+p.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'”<br><br>Connect an AI image API to turn this prompt into an image.</p>';
+});
+document.getElementById('reset').addEventListener('click',()=>{promptBox.value='';document.getElementById('empty').innerHTML='<div class="empty-icon">✧</div><h3>Your canvas is waiting</h3><p>Your creation will appear here once an image-generation service is connected.</p>';document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));statusLine.textContent='PIXORA STUDIO · READY';});
+</script>
+</body>
+</html>
